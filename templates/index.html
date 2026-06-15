@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASCII ART WEB</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <script>
+      if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark-mode");
+      }
+    </script>
+    <div class="theme-controls">
+      <div class="theme-switch">
+        <input class="toggle-checkbox" type="checkbox" id="themeToggle" />
+        <label for="themeToggle" class="switch">
+          <div class="toggle">
+            <div class="led"></div>
+          </div>
+        </label>
+      </div>
+      <div class="theme-dropdown" id="themeDropdown">
+        <div class="dropdown-selected" id="themeSelected">Sand</div>
+        <div class="dropdown-options" id="themeOptions">
+          <div class="dropdown-option" data-theme="lavender">Lavender</div>
+          <div class="dropdown-option" data-theme="sand">Sand</div>
+          <div class="dropdown-option" data-theme="stone">Stone</div>
+          <div class="dropdown-option" data-theme="pastel">Pastel</div>
+          <div class="dropdown-option" data-theme="peach">Peach</div>
+          <div class="dropdown-option" data-theme="cotton">Cotton</div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <h1>ASCII ART WEB</h1>
+      <hr />
+      <p>Enter text and choose a banner</p>
+      <form method="POST" class="card" action="/ascii-art">
+        <div class="custom-dropdown" id="customDropdown">
+          <input type="hidden" name="color" id="colorInput" value="{{if .Color}}{{.Color}}{{else}}green{{end}}" />
+          <div class="dropdown-selected" id="dropdownSelected">{{if .Color}}{{.Color}}{{else}}Green{{end}}</div>
+          <div class="dropdown-options" id="dropdownOptions">
+            <div class="dropdown-option" data-value="green">Green</div>
+            <div class="dropdown-option" data-value="blue">Blue</div>
+            <div class="dropdown-option" data-value="red">Red</div>
+            <div class="dropdown-option" data-value="yellow">Yellow</div>
+            <div class="dropdown-option" data-value="purple">Purple</div>
+            <div class="dropdown-option" data-value="orange">Orange</div>
+          </div>
+        </div>
+        <textarea class="text" name="ascii" rows="5" required placeholder="Enter text here">{{.Text}}</textarea>
+        <label class="banner-label">Banner</label>
+        <div class="radio-group">
+          <div class="glass-radio-group">
+            <input type="radio" id="glass-silver" name="fontstyle" value="standard" {{if or (eq .Banner "") (eq .Banner "standard")}}checked{{end}} />
+            <label for="glass-silver">Standard</label>
+            <input type="radio" id="glass-gold" name="fontstyle" value="shadow" {{if eq .Banner "shadow"}}checked{{end}} />
+            <label for="glass-gold">Shadow</label>
+            <input type="radio" id="glass-platinum" name="fontstyle" value="thinkertoy" {{if eq .Banner "thinkertoy"}}checked{{end}} />
+            <label for="glass-platinum">Thinkertoy</label>
+            <div class="glass-glider"></div>
+          </div>
+        </div>
+        <div class="button-group">
+          <button type="submit">Generate</button>
+          <a href="/" class="cancel-btn">Cancel</a>
+        </div>
+      </form>
+      {{if .Result}}
+      <div class="result" style="color: {{.Color}}">
+        <textarea class="result-text" readonly>{{.Result}}</textarea>
+      </div>
+      {{end}}
+    </div>
+    <script src="/static/script.js"></script>
+  </body>
+</html>
